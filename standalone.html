@@ -473,8 +473,14 @@ code {
 }
 .cell:nth-child(9n) { border-right: 0; }
 .cell.alt { background: color-mix(in srgb, var(--primary) 7%, transparent); }
-.cell.valid { background: color-mix(in srgb, var(--primary) 16%, transparent); }
-.cell.invalid { background: color-mix(in srgb, var(--error) 13%, transparent); }
+.cell.valid {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.cell.invalid {
+  background: color-mix(in srgb, var(--error) 7%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--error) 55%, transparent);
+}
 .cell .ghost {
   position: absolute; inset: 14%; border-radius: 26%;
   border: 2px dashed color-mix(in srgb, var(--primary) 55%, transparent);
