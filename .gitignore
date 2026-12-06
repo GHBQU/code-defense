@@ -2,3 +2,13 @@ node_modules/
 .DS_Store
 *.log
 .workbuddy/
+
+# 本地验证脚本与截图（不属于交付物）
+*.mjs
+package.json
+package-lock.json
+shots/
+check*.png
+crop-*.png
+live*.png
+final.png
