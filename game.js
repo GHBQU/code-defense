@@ -975,6 +975,11 @@
     $('#hpFill').className = 'hp-fill' + (pct <= 30 ? ' danger' : pct <= 60 ? ' warn' : '');
     $('#hpVal').textContent = Math.round(pct) + '%';
     $('#gateHp').textContent = Math.round(pct);
+    const fill = $('#gateFill');
+    if (fill) {
+      fill.style.height = pct + '%';
+      fill.classList.toggle('danger', pct <= 30);
+    }
     $('#memVal').textContent = G.memory;
     $('#waveVal').textContent = G.wave;
     $('#scoreVal').textContent = G.score;

@@ -65,7 +65,7 @@
   --r-xl: 32px;
 
   --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "SFMono-Regular", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono: "SFMono-Regular", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
 
   --ease: cubic-bezier(.2, 0, 0, 1);
   --ease-emph: cubic-bezier(.2, 0, 0, 1);
@@ -418,9 +418,19 @@ code {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   padding: 12px 0; position: relative; overflow: hidden;
 }
-.gate::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--primary) 12%, transparent));
+.gate-fill {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--primary-container) 70%, transparent),
+    color-mix(in srgb, var(--primary) 26%, transparent));
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  transition: height .5s var(--ease), background .4s;
+  z-index: 0;
+}
+.gate-fill.danger {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--error-container) 85%, transparent),
+    color-mix(in srgb, var(--error) 30%, transparent));
 }
 .gate-shield {
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
@@ -711,11 +721,13 @@ kbd {
 .card.poor { opacity: .7; }
 .card.poor .ccost { background: var(--surface-container-highest); color: var(--on-surface-variant); }
 .card.selected {
-  border-color: var(--primary); background: var(--primary-container);
-  box-shadow: 0 0 0 2px var(--primary), var(--elev2);
+  border-color: transparent;
+  background: var(--surface-container-highest);
+  box-shadow: 0 0 0 2.5px var(--primary), var(--elev2);
+  transform: translateY(-3px);
 }
-.card.selected .cname, .card.selected .ccost { color: var(--on-primary-container); }
-.card.selected .ccost { background: color-mix(in srgb, var(--on-primary-container) 16%, transparent); }
+.card.selected .cname { color: var(--on-surface); }
+.card.selected .ccost { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .card.bomb-used { opacity: .3; pointer-events: none; }
 
 .toolbar-hint {
@@ -763,7 +775,7 @@ kbd {
 .tk-str { color: #2e7d32; }
 .tk-num { color: #1565c0; }
 .tk-fn { color: #6a3ec4; }
-.tk-cm { color: var(--on-surface-variant); font-style: italic; opacity: .85; }
+.tk-cm { color: var(--on-surface-variant); font-style: normal; opacity: .82; }
 html[data-theme="dark"] .tk-kw { color: #ffb95e; }
 html[data-theme="dark"] .tk-type { color: #6fd6d6; }
 html[data-theme="dark"] .tk-str { color: #9edc92; }
@@ -1109,6 +1121,7 @@ html[data-theme="dark"] .tk-fn { color: #c4a3ff; }
 
       <div class="board-wrap">
         <div class="gate" id="gate">
+          <div class="gate-fill" id="gateFill"></div>
           <div class="gate-shield" id="gateShield">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 8 7 10 4-2 7-5.4 7-10V6z"/></svg>
           </div>
@@ -2241,6 +2254,11 @@ html[data-theme="dark"] .tk-fn { color: #c4a3ff; }
     $('#hpFill').className = 'hp-fill' + (pct <= 30 ? ' danger' : pct <= 60 ? ' warn' : '');
     $('#hpVal').textContent = Math.round(pct) + '%';
     $('#gateHp').textContent = Math.round(pct);
+    const fill = $('#gateFill');
+    if (fill) {
+      fill.style.height = pct + '%';
+      fill.classList.toggle('danger', pct <= 30);
+    }
     $('#memVal').textContent = G.memory;
     $('#waveVal').textContent = G.wave;
     $('#scoreVal').textContent = G.score;
